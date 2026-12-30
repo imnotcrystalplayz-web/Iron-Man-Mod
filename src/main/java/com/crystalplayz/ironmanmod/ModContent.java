@@ -30,10 +30,16 @@ public final class ModContent {
     public static final Block CHARGER = registerMachineBlock("charger", ChargerBlock::new, 3.5f, 6.0f);
 
     public static final Item ENERGY_INGOT = Registry.register(
-            BuiltInRegistries.ITEM, IronManMod.id("energy_ingot"), new Item(new Item.Properties()));
+            BuiltInRegistries.ITEM, IronManMod.id("energy_ingot"),
+            new Item(new Item.Properties().setId(itemKey("energy_ingot"))));
     public static final Item ENERGY_PICKAXE = Registry.register(
             BuiltInRegistries.ITEM, IronManMod.id("energy_pickaxe"),
-            new Item(new Item.Properties().pickaxe(ModMaterials.ENERGY_TOOL, 0.0f, -2.8f)));
+            new Item(new Item.Properties().setId(itemKey("energy_pickaxe"))
+                    .pickaxe(ModMaterials.ENERGY_TOOL, 0.0f, -2.8f)));
+
+    private static ResourceKey<Item> itemKey(String path) {
+        return ResourceKey.create(Registries.ITEM, IronManMod.id(path));
+    }
 
     private static Block registerBlock(String path, float hardness, float resistance) {
         return registerBlock(path, hardness, resistance, SoundType.STONE);
@@ -44,7 +50,7 @@ public final class ModContent {
         Block block = Blocks.register(key, Block::new,
                 BlockBehaviour.Properties.of().strength(hardness, resistance).sound(sound));
         Registry.register(BuiltInRegistries.ITEM, IronManMod.id(path),
-                new BlockItem(block, new Item.Properties()));
+                new BlockItem(block, new Item.Properties().setId(itemKey(path))));
         return block;
     }
 
@@ -54,7 +60,7 @@ public final class ModContent {
         Block block = Blocks.register(key, factory,
                 BlockBehaviour.Properties.of().strength(hardness, resistance));
         Registry.register(BuiltInRegistries.ITEM, IronManMod.id(path),
-                new BlockItem(block, new Item.Properties()));
+                new BlockItem(block, new Item.Properties().setId(itemKey(path))));
         return block;
     }
 
