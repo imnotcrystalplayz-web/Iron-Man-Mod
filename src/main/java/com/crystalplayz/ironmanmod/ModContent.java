@@ -1,9 +1,11 @@
 package com.crystalplayz.ironmanmod;
 
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -18,16 +20,17 @@ public final class ModContent {
     public static final Block SUITSMITH_TABLE = registerBlock("suitsmith_table", 3.5f, 6.0f);
     public static final Block CHARGER = registerBlock("charger", 3.5f, 6.0f);
 
-    public static final Item ENERGY_INGOT = Items.register(
-            IronManMod.id("energy_ingot"), new Item.Properties());
-    public static final Item ENERGY_PICKAXE = Items.register(
-            IronManMod.id("energy_pickaxe"), new Item.Properties());
+    public static final Item ENERGY_INGOT = Registry.register(
+            BuiltInRegistries.ITEM, IronManMod.id("energy_ingot"), new Item(new Item.Properties()));
+    public static final Item ENERGY_PICKAXE = Registry.register(
+            BuiltInRegistries.ITEM, IronManMod.id("energy_pickaxe"), new Item(new Item.Properties()));
 
     private static Block registerBlock(String path, float hardness, float resistance) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, IronManMod.id(path));
         Block block = Blocks.register(key, Block::new,
                 BlockBehaviour.Properties.of().strength(hardness, resistance));
-        Items.register(block);
+        Registry.register(BuiltInRegistries.ITEM, IronManMod.id(path),
+                new BlockItem(block, new Item.Properties()));
         return block;
     }
 
