@@ -12,6 +12,9 @@
   "entrypoints": {
     "main": [
       "com.crystalplayz.ironmanmod.IronManMod"
+    ],
+    "client": [
+      "com.crystalplayz.ironmanmod.IronManModClient"
     ]
   },
   "depends": {

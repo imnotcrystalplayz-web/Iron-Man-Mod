@@ -6,5 +6,9 @@
   "block.ironmanmod.suitsmith_table": "Suitsmith Table",
   "block.ironmanmod.charger": "Charger",
   "item.ironmanmod.energy_ingot": "Energy Ingot",
-  "item.ironmanmod.energy_pickaxe": "Energy Pickaxe"
+  "item.ironmanmod.energy_pickaxe": "Energy Pickaxe",
+  "item.ironmanmod.mark_i_helmet": "Mark I Helmet",
+  "item.ironmanmod.mark_i_chestplate": "Mark I Chestplate",
+  "item.ironmanmod.mark_i_leggings": "Mark I Leggings",
+  "item.ironmanmod.mark_i_boots": "Mark I Boots"
 }
