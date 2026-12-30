@@ -1,10 +1,10 @@
 {
   "layers": {
     "humanoid": [
-      { "texture": "minecraft:iron" }
+      { "texture": "ironmanmod:mark_i" }
     ],
     "humanoid_leggings": [
-      { "texture": "minecraft:iron" }
+      { "texture": "ironmanmod:mark_i" }
     ]
   }
 }

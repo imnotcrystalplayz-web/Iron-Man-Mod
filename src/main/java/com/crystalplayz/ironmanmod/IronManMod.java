@@ -20,6 +20,7 @@ public final class IronManMod implements ModInitializer {
         ModBlockEntities.initialize();
         ModMenuTypes.initialize();
         SuitSystems.register();
+        FlightSystem.register();
         EnergyPickaxeMining.register();
         EnergyMeteorFeature.register();
         EnergyOreGeneration.register();

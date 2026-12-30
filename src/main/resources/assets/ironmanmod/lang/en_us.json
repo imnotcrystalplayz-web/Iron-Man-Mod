@@ -26,5 +26,7 @@
   "item.ironmanmod.mark_v_helmet": "Mark V Helmet",
   "item.ironmanmod.mark_v_chestplate": "Mark V Chestplate",
   "item.ironmanmod.mark_v_leggings": "Mark V Leggings",
-  "item.ironmanmod.mark_v_boots": "Mark V Boots"
+  "item.ironmanmod.mark_v_boots": "Mark V Boots",
+  "key.category.ironmanmod.suit": "Iron Man Suit",
+  "key.ironmanmod.toggle_flight": "Toggle Suit Flight"
 }
