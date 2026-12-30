@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "package": "com.crystalplayz.ironmanmod.mixin",
+  "client": [
+    "SectionCompilerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
