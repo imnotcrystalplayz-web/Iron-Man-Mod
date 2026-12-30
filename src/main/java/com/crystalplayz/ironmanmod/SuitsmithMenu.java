@@ -32,7 +32,7 @@ public final class SuitsmithMenu extends AbstractContainerMenu {
                     public boolean mayPlace(ItemStack stack) {
                         return stack.isEmpty() || (index == 4
                                 ? MarkOneArmor.isSuitPiece(stack)
-                                : stack.is(ModContent.ENERGY_BLOCK));
+                                : stack.is(ModContent.ENERGY_BLOCK.asItem()));
                     }
                 });
             }

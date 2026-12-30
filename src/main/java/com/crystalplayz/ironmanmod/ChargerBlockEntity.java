@@ -37,7 +37,8 @@ public final class ChargerBlockEntity extends BlockEntity implements Implemented
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return stack.isEmpty() || stack.is(ModContent.ENERGY_INGOT) || stack.is(ModContent.ENERGY_BLOCK);
+        return stack.isEmpty() || stack.is(ModContent.ENERGY_INGOT)
+                || stack.is(ModContent.ENERGY_BLOCK.asItem());
     }
 
     @Override
@@ -72,7 +73,7 @@ public final class ChargerBlockEntity extends BlockEntity implements Implemented
         for (int i = 0; i < getContainerSize(); i++) {
             ItemStack stack = getItem(i);
             if (stack.is(ModContent.ENERGY_INGOT)) charge += stack.getCount() * 10.0;
-            if (stack.is(ModContent.ENERGY_BLOCK)) charge += stack.getCount() * 100.0;
+            if (stack.is(ModContent.ENERGY_BLOCK.asItem())) charge += stack.getCount() * 100.0;
             items.set(i, ItemStack.EMPTY);
         }
 

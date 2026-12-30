@@ -1,8 +1,6 @@
 package com.crystalplayz.ironmanmod;
 
-import com.mojang.serialization.MapCodec;
 import org.jspecify.annotations.Nullable;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -14,11 +12,6 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public final class SuitsmithTableBlock extends BaseEntityBlock {
     public SuitsmithTableBlock(Properties properties) { super(properties); }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(SuitsmithTableBlock::new);
-    }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,

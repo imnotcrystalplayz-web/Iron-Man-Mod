@@ -1,8 +1,6 @@
 package com.crystalplayz.ironmanmod;
 
-import com.mojang.serialization.MapCodec;
 import org.jspecify.annotations.Nullable;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -18,20 +16,12 @@ public final class ChargerBlock extends BaseEntityBlock {
     public ChargerBlock(Properties properties) { super(properties); }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(ChargerBlock::new);
-    }
-
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                 Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (level.getBlockEntity(pos) instanceof ChargerBlockEntity charger) {
-            if (player.isShiftKeyDown() || charger.isEmpty()) {
-                player.openMenu(charger);
-            } else {
-                charger.beginCharging(player);
-            }
+            if (player.isShiftKeyDown() || charger.isEmpty()) player.openMenu(charger);
+            else charger.beginCharging(player);
         }
         return InteractionResult.SUCCESS;
     }

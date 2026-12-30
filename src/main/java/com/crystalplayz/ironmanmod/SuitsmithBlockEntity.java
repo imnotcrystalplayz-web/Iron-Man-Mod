@@ -28,7 +28,9 @@ public final class SuitsmithBlockEntity extends BlockEntity implements Implement
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return stack.isEmpty() || (slot == 4 ? MarkOneArmor.isSuitPiece(stack) : stack.is(ModContent.ENERGY_BLOCK));
+        return stack.isEmpty() || (slot == 4
+                ? MarkOneArmor.isSuitPiece(stack)
+                : stack.is(ModContent.ENERGY_BLOCK.asItem()));
     }
 
     @Override
@@ -45,7 +47,7 @@ public final class SuitsmithBlockEntity extends BlockEntity implements Implement
         if (next == null) return;
 
         for (int i = 0; i < 9; i++) {
-            if (i != 4 && !items.get(i).is(ModContent.ENERGY_BLOCK)) return;
+            if (i != 4 && !items.get(i).is(ModContent.ENERGY_BLOCK.asItem())) return;
         }
 
         upgrading = true;
