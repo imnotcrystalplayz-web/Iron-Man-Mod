@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "ironmanmod",
+  "version": "${version}",
+  "name": "Iron Man Mod",
+  "description": "An Iron Man suit and Energy-themed Minecraft mod.",
+  "authors": [
+    "CrystalPlayz"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.crystalplayz.ironmanmod.IronManMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}
