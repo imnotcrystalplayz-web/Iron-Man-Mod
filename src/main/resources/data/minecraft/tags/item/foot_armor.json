@@ -1,4 +1,10 @@
 {
   "replace": false,
-  "values": ["ironmanmod:mark_i_boots"]
+  "values": [
+    "ironmanmod:mark_i_boots",
+    "ironmanmod:mark_ii_boots",
+    "ironmanmod:mark_iii_boots",
+    "ironmanmod:mark_iv_boots",
+    "ironmanmod:mark_v_boots"
+  ]
 }

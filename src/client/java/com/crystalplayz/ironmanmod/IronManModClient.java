@@ -6,20 +6,24 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.network.chat.Component;
 
-/** Client HUD for the Iron Man suit battery. */
 public final class IronManModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        MenuScreens.register(
+                (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
+                ModMenuTypes.SUITSMITH, SuitsmithScreen::new);
+
         HudElementRegistry.attachElementAfter(
                 VanillaHudElements.HOTBAR,
                 IronManMod.id("battery_hud"),
                 (graphics, delta) -> {
                     Minecraft minecraft = Minecraft.getInstance();
-                    if (minecraft.player == null || minecraft.gui.hud.isHidden()) {
-                        return;
-                    }
+                    if (minecraft.player == null || minecraft.gui.hud.isHidden()) return;
 
                     double battery = minecraft.player.getAttachedOrElse(BatteryData.MAIN_BATTERY, 100.0);
                     int width = graphics.guiWidth();

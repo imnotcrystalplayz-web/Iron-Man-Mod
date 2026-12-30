@@ -1,4 +1,10 @@
 {
   "replace": false,
-  "values": ["ironmanmod:mark_i_leggings"]
+  "values": [
+    "ironmanmod:mark_i_leggings",
+    "ironmanmod:mark_ii_leggings",
+    "ironmanmod:mark_iii_leggings",
+    "ironmanmod:mark_iv_leggings",
+    "ironmanmod:mark_v_leggings"
+  ]
 }

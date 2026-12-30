@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
-/** Gives players the Mark I suit and applies its non-combat base effects while worn. */
+/** Gives players Mark I and applies suit effects for the five tiers. */
 public final class SuitSystems {
     private SuitSystems() {}
 
@@ -22,14 +22,29 @@ public final class SuitSystems {
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (var player : server.getPlayerList().getPlayers()) {
-                if (player.tickCount % 20 != 0 || !wearingFullMarkOne(player)) {
-                    continue;
-                }
-                apply(player, MobEffects.REGENERATION, 4);
-                apply(player, MobEffects.RESISTANCE, 9);
-                apply(player, MobEffects.FIRE_RESISTANCE, 0);
-                apply(player, MobEffects.SATURATION, 0);
-                apply(player, MobEffects.NIGHT_VISION, 0);
+                if (player.tickCount % 20 != 0 || !wearingFullSuit(player)) continue;
+                int tier = MarkOneArmor.tier(player.getItemBySlot(EquipmentSlot.CHEST));
+                int regenAmplifier = switch (tier) {
+                    case 1 -> 4;
+                    case 2 -> 9;
+                    case 3 -> 14;
+                    case 4 -> 19;
+                    case 5 -> 254;
+                    default -> 0;
+                };
+                int resistanceAmplifier = switch (tier) {
+                    case 1 -> 9;
+                    case 2 -> 19;
+                    case 3 -> 29;
+                    case 4 -> 39;
+                    case 5 -> 254;
+                    default -> 0;
+                };
+                apply(player, MobEffects.REGENERATION, regenAmplifier);
+                apply(player, MobEffects.RESISTANCE, resistanceAmplifier);
+                apply(player, MobEffects.FIRE_RESISTANCE, tier == 5 ? 254 : 0);
+                apply(player, MobEffects.SATURATION, tier == 5 ? 254 : 0);
+                apply(player, MobEffects.NIGHT_VISION, tier == 5 ? 254 : 0);
             }
         });
     }
@@ -40,20 +55,24 @@ public final class SuitSystems {
         player.addEffect(new MobEffectInstance(effect, 45, amplifier, true, false, true));
     }
 
-    private static boolean wearingFullMarkOne(Player player) {
-        return player.getItemBySlot(EquipmentSlot.HEAD).is(MarkOneArmor.HELMET)
-                && player.getItemBySlot(EquipmentSlot.CHEST).is(MarkOneArmor.CHESTPLATE)
-                && player.getItemBySlot(EquipmentSlot.LEGS).is(MarkOneArmor.LEGGINGS)
-                && player.getItemBySlot(EquipmentSlot.FEET).is(MarkOneArmor.BOOTS);
+    private static boolean wearingFullSuit(Player player) {
+        return MarkOneArmor.isSuitPiece(player.getItemBySlot(EquipmentSlot.HEAD))
+                && MarkOneArmor.isSuitPiece(player.getItemBySlot(EquipmentSlot.CHEST))
+                && MarkOneArmor.isSuitPiece(player.getItemBySlot(EquipmentSlot.LEGS))
+                && MarkOneArmor.isSuitPiece(player.getItemBySlot(EquipmentSlot.FEET))
+                && MarkOneArmor.tier(player.getItemBySlot(EquipmentSlot.HEAD))
+                    == MarkOneArmor.tier(player.getItemBySlot(EquipmentSlot.CHEST))
+                && MarkOneArmor.tier(player.getItemBySlot(EquipmentSlot.LEGS))
+                    == MarkOneArmor.tier(player.getItemBySlot(EquipmentSlot.CHEST))
+                && MarkOneArmor.tier(player.getItemBySlot(EquipmentSlot.FEET))
+                    == MarkOneArmor.tier(player.getItemBySlot(EquipmentSlot.CHEST));
     }
 
     private static void equipMarkOneIfNeeded(Player player) {
-        if (wearingFullMarkOne(player)) {
-            return;
-        }
-        player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(MarkOneArmor.HELMET));
-        player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(MarkOneArmor.CHESTPLATE));
-        player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(MarkOneArmor.LEGGINGS));
-        player.setItemSlot(EquipmentSlot.FEET, new ItemStack(MarkOneArmor.BOOTS));
+        if (wearingFullSuit(player)) return;
+        player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(MarkOneArmor.MARK_I_HELMET));
+        player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(MarkOneArmor.MARK_I_CHESTPLATE));
+        player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(MarkOneArmor.MARK_I_LEGGINGS));
+        player.setItemSlot(EquipmentSlot.FEET, new ItemStack(MarkOneArmor.MARK_I_BOOTS));
     }
 }

@@ -1,4 +1,10 @@
 {
   "replace": false,
-  "values": ["ironmanmod:mark_i_helmet"]
+  "values": [
+    "ironmanmod:mark_i_helmet",
+    "ironmanmod:mark_ii_helmet",
+    "ironmanmod:mark_iii_helmet",
+    "ironmanmod:mark_iv_helmet",
+    "ironmanmod:mark_v_helmet"
+  ]
 }

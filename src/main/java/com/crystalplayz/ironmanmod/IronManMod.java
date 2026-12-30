@@ -17,6 +17,8 @@ public final class IronManMod implements ModInitializer {
     public void onInitialize() {
         ModContent.initialize();
         MarkOneArmor.initialize();
+        ModBlockEntities.initialize();
+        ModMenuTypes.initialize();
         SuitSystems.register();
         EnergyPickaxeMining.register();
         EnergyMeteorFeature.register();

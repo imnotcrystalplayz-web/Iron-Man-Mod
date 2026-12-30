@@ -1,4 +1,10 @@
 {
   "replace": false,
-  "values": ["ironmanmod:mark_i_chestplate"]
+  "values": [
+    "ironmanmod:mark_i_chestplate",
+    "ironmanmod:mark_ii_chestplate",
+    "ironmanmod:mark_iii_chestplate",
+    "ironmanmod:mark_iv_chestplate",
+    "ironmanmod:mark_v_chestplate"
+  ]
 }
