@@ -1,1 +1,1 @@
-{"type":"minecraft:crafting_shaped","pattern":["III","IEI","III"],"key":{"I":{"item":"minecraft:iron_ingot"},"E":{"item":"ironmanmod:energy_block"}},"result":{"id":"ironmanmod:suitsmith_table","count":1}}
+{"type":"minecraft:crafting_shaped","pattern":["III","IEI","III"],"key":{"I":"minecraft:iron_ingot","E":"ironmanmod:energy_block"},"result":{"id":"ironmanmod:suitsmith_table","count":1}}

@@ -1,1 +1,1 @@
-{"type":"minecraft:crafting_shaped","pattern":["GGG","GEG","GGG"],"key":{"G":{"item":"minecraft:gold_ingot"},"E":{"item":"ironmanmod:energy_block"}},"result":{"id":"ironmanmod:charger","count":1}}
+{"type":"minecraft:crafting_shaped","pattern":["GGG","GEG","GGG"],"key":{"G":"minecraft:gold_ingot","E":"ironmanmod:energy_block"},"result":{"id":"ironmanmod:charger","count":1}}
