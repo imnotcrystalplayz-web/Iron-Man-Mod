@@ -1,5 +1,8 @@
 package com.crystalplayz.ironmanmod;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Locale;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -13,6 +16,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -22,8 +26,14 @@ import net.minecraft.world.entity.EquipmentSlot;
 public final class IronManModClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY =
             KeyMapping.Category.register(IronManMod.id("suit"));
+    private static final KeyMapping XRAY_KEY = KeyMappingHelper.registerKeyMapping(
+            new KeyMapping("key.ironmanmod.xray", InputConstants.Type.KEYBOARD,
+                    InputConstants.KEY_H, CATEGORY));
     private static boolean jumpWasDown;
+    private static boolean xrayEnabled;
     private static int soundCheckTicks;
+    private static int xrayScanTicks;
+    private static List<BlockPos> xrayTargets = List.of();
 
     @Override
     public void onInitializeClient() {
@@ -51,13 +61,55 @@ public final class IronManModClient implements ClientModInitializer {
                             6, 18, 0xFFFFFFFF, true);
                     graphics.text(minecraft.font, Component.literal(value),
                             width - minecraft.font.width(value) - 6, 6, 0xFFFFFFFF, true);
+
+                    if (xrayEnabled) {
+                        graphics.text(minecraft.font, Component.literal("X-RAY SCAN ACTIVE"),
+                                6, 34, 0xFF55FFFF, true);
+                        int y = 46;
+                        if (xrayTargets.isEmpty()) {
+                            graphics.text(minecraft.font, Component.literal("No Energy deposits nearby"),
+                                    6, y, 0xFFBBDDDD, true);
+                        } else {
+                            for (BlockPos pos : xrayTargets) {
+                                String line = "ENERGY  " + pos.getX() + " " + pos.getY() + " " + pos.getZ();
+                                graphics.text(minecraft.font, Component.literal(line),
+                                        6, y, 0xFF55FFFF, true);
+                                y += 11;
+                            }
+                        }
+                    }
                 }
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null || client.level == null) {
                 jumpWasDown = false;
+                xrayEnabled = false;
+                xrayTargets = List.of();
                 return;
+            }
+
+            while (XRAY_KEY.consumeClick()) {
+                double battery = client.player.getAttachedOrElse(BatteryData.MAIN_BATTERY, 100.0);
+                if (!wearingFullSuit(client) || battery <= 0.0) {
+                    xrayEnabled = false;
+                    ClientPlayNetworking.send(new XRayTogglePayload(false));
+                } else {
+                    xrayEnabled = !xrayEnabled;
+                    ClientPlayNetworking.send(new XRayTogglePayload(xrayEnabled));
+                }
+            }
+
+            if (xrayEnabled) {
+                double battery = client.player.getAttachedOrElse(BatteryData.MAIN_BATTERY, 100.0);
+                if (battery <= 0.0 || !wearingFullSuit(client)) {
+                    xrayEnabled = false;
+                    xrayTargets = List.of();
+                    ClientPlayNetworking.send(new XRayTogglePayload(false));
+                } else if (++xrayScanTicks >= 10) {
+                    xrayScanTicks = 0;
+                    xrayTargets = scanEnergyBlocks(client);
+                }
             }
 
             boolean jumpDown = client.options.keyJump.isDown();
@@ -78,6 +130,27 @@ public final class IronManModClient implements ClientModInitializer {
                 }
             }
         });
+    }
+
+    private static List<BlockPos> scanEnergyBlocks(Minecraft client) {
+        BlockPos origin = client.player.blockPosition();
+        List<BlockPos> found = new ArrayList<>();
+        int radius = 16;
+        for (int x = -radius; x <= radius; x++) {
+            for (int y = -radius; y <= radius; y++) {
+                for (int z = -radius; z <= radius; z++) {
+                    BlockPos pos = origin.offset(x, y, z);
+                    var state = client.level.getBlockState(pos);
+                    if (state.is(ModContent.ENERGY_ORE)
+                            || state.is(ModContent.DEEPSLATE_ENERGY_ORE)
+                            || state.is(ModContent.ENERGY_BLOCK)) {
+                        found.add(pos.immutable());
+                    }
+                }
+            }
+        }
+        found.sort(Comparator.comparingDouble(origin::distSqr));
+        return found.size() > 6 ? List.copyOf(found.subList(0, 6)) : List.copyOf(found);
     }
 
     private static boolean wearingFullSuit(Minecraft client) {
