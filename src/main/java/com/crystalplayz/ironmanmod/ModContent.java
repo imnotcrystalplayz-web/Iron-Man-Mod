@@ -1,20 +1,14 @@
 package com.crystalplayz.ironmanmod;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-/**
- * Central registry for the first set of Iron Man mod materials and machines.
- * Functional machine screens and world generation are implemented in later
- * systems; these registrations establish their stable IDs first.
- */
+/** Registry for the first Energy materials and machine blocks. */
 public final class ModContent {
     private ModContent() {}
 
@@ -26,13 +20,11 @@ public final class ModContent {
 
     public static final Item ENERGY_INGOT = Items.register(
             IronManMod.id("energy_ingot"), new Item.Properties());
-    public static final Item ENERGY_BLOCK_ITEM = Items.register(ENERGY_BLOCK);
     public static final Item ENERGY_PICKAXE = Items.register(
-            IronManMod.id("energy_pickaxe"), new Item.Properties().pickaxe(Blocks.IRON_BLOCK, 8.0f, 1.0f));
+            IronManMod.id("energy_pickaxe"), new Item.Properties());
 
     private static Block registerBlock(String path, float hardness, float resistance) {
-        Identifier id = IronManMod.id(path);
-        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, IronManMod.id(path));
         Block block = Blocks.register(key, Block::new,
                 BlockBehaviour.Properties.of().strength(hardness, resistance));
         Items.register(block);
@@ -40,6 +32,6 @@ public final class ModContent {
     }
 
     public static void initialize() {
-        IronManMod.LOGGER.info("Registered Iron Man materials and machine blocks.");
+        IronManMod.LOGGER.info("Registered Energy materials and machine blocks.");
     }
 }
