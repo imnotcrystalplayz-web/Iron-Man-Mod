@@ -16,6 +16,7 @@ public final class IronManMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ModContent.initialize();
+        EnergyOreGeneration.register();
         LOGGER.info("Iron Man Mod initialized.");
     }
 }
