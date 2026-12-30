@@ -1,3 +1,10 @@
 {
-  "itemGroup.ironmanmod": "Iron Man Mod"
+  "itemGroup.ironmanmod": "Iron Man Mod",
+  "block.ironmanmod.energy_ore": "Energy Ore",
+  "block.ironmanmod.deepslate_energy_ore": "Deepslate Energy Ore",
+  "block.ironmanmod.energy_block": "Energy Block",
+  "block.ironmanmod.suitsmith_table": "Suitsmith Table",
+  "block.ironmanmod.charger": "Charger",
+  "item.ironmanmod.energy_ingot": "Energy Ingot",
+  "item.ironmanmod.energy_pickaxe": "Energy Pickaxe"
 }
