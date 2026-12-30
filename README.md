@@ -1,32 +1,31 @@
 # Iron Man Mod
 
-A Minecraft Java Edition mod built for **Minecraft 26.3** using **Fabric**.
+Minecraft Java Edition mod for **Minecraft 26.3** using **Fabric**.
 
-## Project status
+## Implemented foundation
 
-The repository currently contains the initial Fabric/Loom project scaffold. Gameplay features are being implemented incrementally.
+- Fabric Loom configured for Minecraft 26.3's unobfuscated environment.
+- Fabric Loader and Fabric API dependencies.
+- Registered Energy Ore and Deepslate Energy Ore.
+- Registered Energy Block, Energy Ingot, Energy Pickaxe, Suitsmith Table, and Charger.
+- English display names for the registered content.
 
-## Planned features
+## Suit upgrade tiers
 
-- Iron Man suit that replaces vanilla armour progression.
-- Suit abilities: powered flight, palm repulsors, and X-Ray vision.
-- Suit battery system and separate emergency reserve.
-- Five suit upgrade tiers (Mark I–V) through the Suitsmith Table.
-- Energy ore, ingots, blocks, sword, and 9 × 9 × 9 mining pickaxe.
-- Reusable 27-slot Charger.
-- Rare, hollow Energy Ancient Meteor underground structure.
-- Energy Ore ambient sound using the vanilla Walking on Amethyst sound.
+- **Mark I:** base effects, 100% maximum battery.
+- **Mark II:** twice Mark I effects, 200% maximum battery.
+- **Mark III:** three times Mark I effects, no maximum battery.
+- **Mark IV:** four times Mark I effects, except Strength 50; no maximum battery.
+- **Mark V:** all effects level 255; no maximum battery.
+
+## Remaining implementation
+
+The registered content is currently a foundation, not a finished playable feature set. Recipes, textures/models, loot tables, machine screens and inventory logic, suit equipment, battery/HUD, flight, X-Ray, effects, and Energy Ancient Meteor generation still need implementation and in-game testing.
 
 ## Development
 
-- Minecraft: 26.3
-- Edition: Java
+- Minecraft: 26.3 Java Edition
 - Mod loader: Fabric
 - Java toolchain: 25
 - Build system: Gradle with Fabric Loom
-
-Open the project as a Gradle project in an IDE, then run the Gradle `build` task to compile it.
-
-## Mod ID
-
-`ironmanmod`
+- Mod ID: `ironmanmod`
